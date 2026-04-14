@@ -1,0 +1,15 @@
+Build a mobile-first African movie web app called 4Africa
+
+Add a header with fixed top bar with the 4Africa logo and it should stay visible while scrolling.
+Hero section with five premium movies sliding from right to left, add images of the movies in the backgroung.
+Categorize movies by country and types 
+Display recommendation based on location in Africa
+Add a footer with contact and social media site links
+
+
+Selling point 
+1. All you need to see any made in Africa movies is internet access and this will deliver significant cost savings 
+2. Mobile-Optimized app and people can see movies on the go
+3. A better place for Africans in diaspora to enjoy their local movies for free
+
+

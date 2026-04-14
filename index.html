@@ -1,0 +1,1463 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>4Africa — African Cinema, Elevated</title>
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Syne:wght@400;600;700;800&family=DM+Sans:ital,wght@0,300;0,400;0,500;1,300&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --gold: #E8A923;
+    --gold-light: #F5C842;
+    --red: #C0392B;
+    --green: #1A7A3E;
+    --bg: #0A0A0A;
+    --surface: #141414;
+    --surface2: #1E1E1E;
+    --surface3: #282828;
+    --text: #F0EAD6;
+    --text-dim: #9A9080;
+    --border: rgba(232,169,35,0.15);
+    --radius: 12px;
+  }
+
+  * { margin:0; padding:0; box-sizing:border-box; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: 'DM Sans', sans-serif;
+    overflow-x: hidden;
+    padding-bottom: 80px;
+  }
+
+  /* ─── SCROLLBAR ─── */
+  ::-webkit-scrollbar { width: 4px; }
+  ::-webkit-scrollbar-track { background: var(--bg); }
+  ::-webkit-scrollbar-thumb { background: var(--gold); border-radius: 2px; }
+
+  /* ─── HEADER ─── */
+  header {
+    position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 14px 20px;
+    background: linear-gradient(to bottom, rgba(10,10,10,0.97) 0%, rgba(10,10,10,0.0) 100%);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    border-bottom: 1px solid transparent;
+    transition: border-color 0.3s, background 0.3s;
+  }
+  header.scrolled {
+    background: rgba(10,10,10,0.97);
+    border-bottom-color: var(--border);
+  }
+
+  .logo {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 28px;
+    letter-spacing: 2px;
+    color: var(--gold);
+    text-decoration: none;
+    display: flex; align-items: center; gap: 6px;
+  }
+  .logo span {
+    background: var(--gold);
+    color: #0A0A0A;
+    padding: 1px 6px;
+    border-radius: 4px;
+    font-size: 22px;
+  }
+
+  nav { display: flex; align-items: center; gap: 6px; }
+  nav a {
+    color: var(--text-dim);
+    text-decoration: none;
+    font-size: 13px;
+    font-weight: 500;
+    padding: 6px 12px;
+    border-radius: 20px;
+    transition: all 0.2s;
+    letter-spacing: 0.3px;
+  }
+  nav a:hover, nav a.active { color: var(--text); background: rgba(232,169,35,0.12); }
+
+  .header-actions { display: flex; align-items: center; gap: 10px; }
+  .btn-icon {
+    width: 38px; height: 38px;
+    background: var(--surface2);
+    border: 1px solid var(--border);
+    border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    cursor: pointer; transition: all 0.2s; color: var(--text-dim);
+  }
+  .btn-icon:hover { background: var(--surface3); color: var(--gold); border-color: var(--gold); }
+  .btn-signin {
+    background: var(--gold);
+    color: #0A0A0A;
+    border: none;
+    padding: 8px 18px;
+    border-radius: 20px;
+    font-size: 13px;
+    font-weight: 700;
+    font-family: 'Syne', sans-serif;
+    cursor: pointer;
+    transition: all 0.2s;
+    letter-spacing: 0.5px;
+  }
+  .btn-signin:hover { background: var(--gold-light); transform: scale(1.03); }
+
+  /* ─── HERO SLIDER ─── */
+  .hero {
+    position: relative; height: 100svh; min-height: 600px;
+    overflow: hidden; margin-top: 0;
+  }
+
+  .hero-slides { display: flex; height: 100%; transition: transform 0.7s cubic-bezier(0.77,0,0.175,1); will-change: transform; }
+
+  .hero-slide {
+    min-width: 100%; height: 100%;
+    position: relative; overflow: hidden;
+  }
+
+  .hero-slide::before {
+    content: '';
+    position: absolute; inset: 0; z-index: 1;
+    background: linear-gradient(
+      to right,
+      rgba(10,10,10,0.95) 0%,
+      rgba(10,10,10,0.6) 40%,
+      rgba(10,10,10,0.1) 70%,
+      rgba(10,10,10,0.3) 100%
+    );
+  }
+  .hero-slide::after {
+    content: '';
+    position: absolute; bottom: 0; left: 0; right: 0; height: 250px; z-index: 1;
+    background: linear-gradient(to top, var(--bg) 0%, transparent 100%);
+  }
+
+  .hero-bg {
+    position: absolute; inset: 0;
+    background-size: cover; background-position: center;
+    transform: scale(1.05);
+    transition: transform 8s ease-out;
+  }
+  .hero-slide.active .hero-bg { transform: scale(1); }
+
+  /* Cinematic backgrounds for each slide */
+  .slide-ng .hero-bg { background: linear-gradient(135deg, #3d1a00 0%, #7a2e00 25%, #c45500 50%, #8b1a1a 75%, #0d0d0d 100%), url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="200" height="200"><filter id="n"><feTurbulence type="fractalNoise" baseFrequency="0.65" numOctaves="3" stitchTiles="stitch"/></filter><rect width="200" height="200" filter="url(%23n)" opacity="0.08"/></svg>'); background-blend-mode: multiply; }
+  .slide-ke .hero-bg { background: linear-gradient(135deg, #0a2818 0%, #1a5c3a 30%, #2d8a55 55%, #1a3d2e 80%, #0d0d0d 100%); }
+  .slide-za .hero-bg { background: linear-gradient(135deg, #1a0a2e 0%, #3d1a5c 30%, #7a2d8a 55%, #2d0a4a 80%, #0d0d0d 100%); }
+  .slide-gh .hero-bg { background: linear-gradient(135deg, #2a1a00 0%, #6b3d00 30%, #c47a00 55%, #8b5a00 80%, #0d0d0d 100%); }
+  .slide-sn .hero-bg { background: linear-gradient(135deg, #001a2a 0%, #003d5c 30%, #006b8a 55%, #003d5c 80%, #0d0d0d 100%); }
+
+  .hero-content {
+    position: absolute; inset: 0; z-index: 2;
+    display: flex; flex-direction: column; justify-content: flex-end;
+    padding: 0 24px 120px;
+  }
+
+  .hero-badge {
+    display: inline-flex; align-items: center; gap: 6px;
+    background: rgba(232,169,35,0.15);
+    border: 1px solid rgba(232,169,35,0.4);
+    color: var(--gold);
+    font-size: 11px; font-weight: 700; letter-spacing: 1.5px;
+    padding: 4px 12px; border-radius: 20px;
+    margin-bottom: 12px; align-self: flex-start;
+    font-family: 'Syne', sans-serif;
+    text-transform: uppercase;
+  }
+  .hero-badge .dot { width: 6px; height: 6px; background: var(--gold); border-radius: 50%; animation: pulse 2s infinite; }
+
+  @keyframes pulse { 0%,100%{opacity:1;transform:scale(1)} 50%{opacity:0.5;transform:scale(1.3)} }
+
+  .hero-title {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: clamp(52px, 12vw, 88px);
+    line-height: 0.9;
+    letter-spacing: 2px;
+    margin-bottom: 14px;
+    text-shadow: 0 4px 30px rgba(0,0,0,0.8);
+  }
+
+  .hero-meta {
+    display: flex; align-items: center; gap: 12px;
+    margin-bottom: 18px; flex-wrap: wrap;
+  }
+  .hero-meta-item {
+    display: flex; align-items: center; gap: 5px;
+    font-size: 13px; color: var(--text-dim);
+  }
+  .hero-rating { color: var(--gold); font-weight: 700; font-size: 14px; }
+  .meta-sep { color: var(--surface3); }
+
+  .hero-desc {
+    font-size: 14px; line-height: 1.6;
+    color: rgba(240,234,214,0.7);
+    max-width: 360px; margin-bottom: 22px;
+  }
+
+  .hero-actions { display: flex; gap: 12px; flex-wrap: wrap; }
+
+  .btn-watch {
+    display: flex; align-items: center; gap: 8px;
+    background: var(--gold);
+    color: #0A0A0A;
+    border: none; padding: 13px 28px;
+    border-radius: 8px; font-size: 14px; font-weight: 700;
+    font-family: 'Syne', sans-serif;
+    cursor: pointer; transition: all 0.2s;
+    letter-spacing: 0.5px;
+  }
+  .btn-watch:hover { background: var(--gold-light); transform: translateY(-2px); box-shadow: 0 8px 25px rgba(232,169,35,0.35); }
+
+  .btn-watchlist {
+    display: flex; align-items: center; gap: 8px;
+    background: rgba(255,255,255,0.1);
+    color: var(--text);
+    border: 1px solid rgba(255,255,255,0.2);
+    padding: 13px 24px; border-radius: 8px;
+    font-size: 14px; font-weight: 500;
+    cursor: pointer; transition: all 0.2s;
+    backdrop-filter: blur(8px);
+  }
+  .btn-watchlist:hover { background: rgba(255,255,255,0.18); border-color: rgba(255,255,255,0.35); }
+
+  /* Dots */
+  .hero-dots {
+    position: absolute; bottom: 80px; right: 24px; z-index: 3;
+    display: flex; flex-direction: column; gap: 8px;
+    align-items: center;
+  }
+  .hero-dot {
+    width: 4px; height: 4px; border-radius: 2px;
+    background: rgba(240,234,214,0.3);
+    cursor: pointer; transition: all 0.3s;
+  }
+  .hero-dot.active { height: 24px; background: var(--gold); }
+
+  /* ─── ACTOR PORTRAIT ─── */
+  .hero-actor {
+    position: absolute;
+    right: -10px; bottom: 0; z-index: 2;
+    width: clamp(200px, 48vw, 340px);
+    height: 100%;
+    display: flex; align-items: flex-end; justify-content: center;
+    pointer-events: none;
+    opacity: 0;
+    transform: translateX(30px) scale(0.97);
+    transition: opacity 0.8s ease 0.3s, transform 0.9s cubic-bezier(0.22,1,0.36,1) 0.3s;
+  }
+  .hero-slide.active .hero-actor {
+    opacity: 1;
+    transform: translateX(0) scale(1);
+  }
+  .hero-actor svg {
+    width: 100%; height: auto;
+    max-height: 92%;
+    filter: drop-shadow(-18px 0 40px rgba(0,0,0,0.7));
+  }
+  /* actor name tag */
+  .actor-tag {
+    position: absolute;
+    bottom: 100px; right: 20px; z-index: 3;
+    background: rgba(10,10,10,0.82);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 8px 14px;
+    backdrop-filter: blur(12px);
+    opacity: 0;
+    transform: translateY(10px);
+    transition: opacity 0.5s ease 0.9s, transform 0.5s ease 0.9s;
+    pointer-events: none;
+  }
+  .hero-slide.active .actor-tag { opacity: 1; transform: translateY(0); }
+  .actor-tag-name { font-family: 'Syne', sans-serif; font-size: 12px; font-weight: 700; color: var(--text); }
+  .actor-tag-role { font-size: 11px; color: var(--gold); margin-top: 1px; }
+
+  /* vignette over actor to blend with bg */
+  .hero-actor::before {
+    content: '';
+    position: absolute; left: 0; top: 0; bottom: 0; width: 60px;
+    background: linear-gradient(to right, var(--hero-fade, #3d1a00), transparent);
+    z-index: 1;
+  }
+  .slide-ng .hero-actor::before { --hero-fade: #3d1a00; }
+  .slide-ke .hero-actor::before { --hero-fade: #0a2818; }
+  .slide-za .hero-actor::before { --hero-fade: #1a0a2e; }
+  .slide-gh .hero-actor::before { --hero-fade: #2a1a00; }
+  .slide-sn .hero-actor::before { --hero-fade: #001a2a; }
+
+  /* ─── LOCATION BANNER ─── */
+  .location-banner {
+    margin: 0 16px 24px;
+    background: linear-gradient(135deg, rgba(26,122,62,0.25) 0%, rgba(192,57,43,0.25) 100%);
+    border: 1px solid rgba(26,122,62,0.4);
+    border-radius: var(--radius);
+    padding: 14px 18px;
+    display: flex; align-items: center; gap: 12px;
+  }
+  .location-flag { font-size: 28px; }
+  .location-text { flex: 1; }
+  .location-text strong { display: block; font-family: 'Syne', sans-serif; font-size: 14px; font-weight: 700; margin-bottom: 2px; }
+  .location-text span { font-size: 12px; color: var(--text-dim); }
+  .btn-explore-local {
+    background: var(--green);
+    color: white; border: none;
+    padding: 8px 16px; border-radius: 20px;
+    font-size: 12px; font-weight: 700;
+    font-family: 'Syne', sans-serif;
+    cursor: pointer; white-space: nowrap;
+    transition: all 0.2s;
+  }
+  .btn-explore-local:hover { background: #22a050; }
+
+  /* ─── SECTIONS ─── */
+  .section { padding: 0 0 32px; }
+  .section-header {
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 0 16px 16px;
+  }
+  .section-title {
+    font-family: 'Syne', sans-serif;
+    font-size: 18px; font-weight: 800;
+    display: flex; align-items: center; gap: 8px;
+  }
+  .section-title .flag { font-size: 20px; }
+  .section-see-all {
+    font-size: 12px; color: var(--gold);
+    text-decoration: none; font-weight: 600;
+    font-family: 'Syne', sans-serif;
+    display: flex; align-items: center; gap: 4px;
+    transition: gap 0.2s;
+  }
+  .section-see-all:hover { gap: 8px; }
+
+  /* ─── MOVIE CARDS ─── */
+  .cards-scroll {
+    display: flex; gap: 12px;
+    overflow-x: auto; padding: 0 16px 8px;
+    scrollbar-width: none;
+  }
+  .cards-scroll::-webkit-scrollbar { display: none; }
+
+  .movie-card {
+    min-width: 140px; width: 140px;
+    cursor: pointer; flex-shrink: 0;
+    transition: transform 0.2s;
+  }
+  .movie-card:hover { transform: translateY(-4px); }
+
+  .card-poster {
+    width: 100%; aspect-ratio: 2/3;
+    border-radius: 10px; overflow: hidden;
+    position: relative; margin-bottom: 8px;
+    background: var(--surface2);
+  }
+  .card-poster-img {
+    width: 100%; height: 100%;
+    object-fit: cover;
+    background-size: cover; background-position: center;
+  }
+  .card-overlay {
+    position: absolute; inset: 0;
+    background: linear-gradient(to top, rgba(0,0,0,0.85) 0%, transparent 50%);
+    opacity: 0; transition: opacity 0.2s;
+    display: flex; align-items: flex-end; padding: 10px;
+  }
+  .movie-card:hover .card-overlay { opacity: 1; }
+  .card-play {
+    width: 36px; height: 36px; background: var(--gold);
+    border-radius: 50%; display: flex; align-items: center; justify-content: center;
+    margin: 0 auto; transform: scale(0.8); transition: transform 0.2s;
+    position: absolute; top: 50%; left: 50%; translate: -50% -50%;
+  }
+  .movie-card:hover .card-play { transform: scale(1) translate(0,0); }
+
+  .card-country-badge {
+    position: absolute; top: 8px; left: 8px;
+    background: rgba(10,10,10,0.85);
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    padding: 3px 7px;
+    font-size: 10px; font-weight: 700;
+    color: var(--gold); letter-spacing: 0.5px;
+    font-family: 'Syne', sans-serif;
+  }
+  .card-new-badge {
+    position: absolute; top: 8px; right: 8px;
+    background: var(--red);
+    border-radius: 6px;
+    padding: 3px 7px;
+    font-size: 10px; font-weight: 700;
+    color: white; letter-spacing: 0.5px;
+    font-family: 'Syne', sans-serif;
+  }
+
+  .card-title {
+    font-size: 13px; font-weight: 600;
+    font-family: 'Syne', sans-serif;
+    line-height: 1.3; margin-bottom: 4px;
+    white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+  }
+  .card-meta {
+    display: flex; align-items: center; gap: 6px;
+    font-size: 11px; color: var(--text-dim);
+  }
+  .card-rating { color: var(--gold); font-weight: 700; }
+
+  /* ─── WIDE CARDS (New Releases) ─── */
+  .wide-cards-scroll {
+    display: flex; gap: 12px;
+    overflow-x: auto; padding: 0 16px 8px;
+    scrollbar-width: none;
+  }
+  .wide-cards-scroll::-webkit-scrollbar { display: none; }
+
+  .wide-card {
+    min-width: 280px; width: 280px;
+    border-radius: 14px; overflow: hidden;
+    position: relative; aspect-ratio: 16/9;
+    cursor: pointer; flex-shrink: 0;
+    transition: transform 0.2s;
+  }
+  .wide-card:hover { transform: scale(1.02); }
+  .wide-card-bg {
+    position: absolute; inset: 0;
+    background-size: cover; background-position: center;
+  }
+  .wide-card::before {
+    content: ''; position: absolute; inset: 0; z-index: 1;
+    background: linear-gradient(to top, rgba(0,0,0,0.9) 0%, rgba(0,0,0,0.2) 60%, transparent 100%);
+  }
+  .wide-card-content {
+    position: absolute; bottom: 0; left: 0; right: 0; z-index: 2;
+    padding: 14px;
+  }
+  .wide-card-country {
+    display: inline-block;
+    background: var(--gold); color: #0A0A0A;
+    font-size: 10px; font-weight: 700; letter-spacing: 1px;
+    padding: 3px 8px; border-radius: 4px;
+    font-family: 'Syne', sans-serif;
+    margin-bottom: 6px; text-transform: uppercase;
+  }
+  .wide-card-title {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 22px; letter-spacing: 1px;
+    line-height: 1; margin-bottom: 6px;
+  }
+  .wide-card-meta {
+    font-size: 11px; color: rgba(240,234,214,0.65);
+    display: flex; gap: 8px; align-items: center;
+  }
+
+  /* ─── COUNTRY TABS ─── */
+  .tabs-wrapper { padding: 0 16px 0; margin-bottom: 16px; }
+  .tabs {
+    display: flex; gap: 8px;
+    overflow-x: auto; padding-bottom: 4px;
+    scrollbar-width: none;
+  }
+  .tabs::-webkit-scrollbar { display: none; }
+  .tab {
+    display: flex; align-items: center; gap: 6px;
+    white-space: nowrap;
+    padding: 8px 16px; border-radius: 20px;
+    font-size: 13px; font-weight: 600;
+    font-family: 'Syne', sans-serif;
+    cursor: pointer; transition: all 0.2s;
+    background: var(--surface2);
+    color: var(--text-dim);
+    border: 1px solid var(--border);
+    flex-shrink: 0;
+  }
+  .tab:hover { background: var(--surface3); color: var(--text); }
+  .tab.active {
+    background: var(--gold); color: #0A0A0A;
+    border-color: var(--gold);
+  }
+
+  /* ─── GENRE GRID ─── */
+  .genre-grid {
+    display: grid; grid-template-columns: repeat(3, 1fr);
+    gap: 10px; padding: 0 16px;
+  }
+  .genre-tile {
+    border-radius: 12px; overflow: hidden;
+    aspect-ratio: 4/3; position: relative;
+    cursor: pointer; transition: transform 0.2s;
+  }
+  .genre-tile:hover { transform: scale(1.03); }
+  .genre-tile-bg { position: absolute; inset: 0; background-size: cover; background-position: center; }
+  .genre-tile::before {
+    content: ''; position: absolute; inset: 0; z-index: 1;
+    background: rgba(0,0,0,0.5);
+    transition: background 0.2s;
+  }
+  .genre-tile:hover::before { background: rgba(0,0,0,0.3); }
+  .genre-action-bg { background: linear-gradient(135deg, #8B0000, #FF4500); }
+  .genre-comedy-bg { background: linear-gradient(135deg, #C47A00, #FFD700); }
+  .genre-thriller-bg { background: linear-gradient(135deg, #1A0A3D, #4B0082); }
+  .genre-romance-bg { background: linear-gradient(135deg, #8B0045, #FF69B4); }
+  .genre-historical-bg { background: linear-gradient(135deg, #3D2A00, #8B6914); }
+  .genre-spiritual-bg { background: linear-gradient(135deg, #003D3D, #008080); }
+  .genre-name {
+    position: absolute; inset: 0; z-index: 2;
+    display: flex; flex-direction: column;
+    align-items: center; justify-content: center; gap: 4px;
+  }
+  .genre-icon { font-size: 24px; }
+  .genre-label {
+    font-family: 'Syne', sans-serif;
+    font-size: 12px; font-weight: 700;
+    letter-spacing: 0.5px; text-transform: uppercase;
+  }
+
+  /* ─── FOOTER ─── */
+  footer {
+    background: var(--surface);
+    border-top: 1px solid var(--border);
+    padding: 32px 20px 100px;
+  }
+  .footer-top {
+    display: grid; grid-template-columns: 1fr 1fr;
+    gap: 24px; margin-bottom: 28px;
+  }
+  .footer-brand .logo { font-size: 24px; margin-bottom: 8px; display: block; }
+  .footer-tagline { font-size: 12px; color: var(--text-dim); line-height: 1.6; }
+  .footer-offices h4 {
+    font-family: 'Syne', sans-serif; font-size: 13px; font-weight: 700;
+    color: var(--gold); margin-bottom: 10px; text-transform: uppercase; letter-spacing: 1px;
+  }
+  .office { margin-bottom: 8px; }
+  .office-city { font-size: 12px; font-weight: 600; font-family: 'Syne', sans-serif; }
+  .office-addr { font-size: 11px; color: var(--text-dim); }
+
+  .footer-links {
+    display: grid; grid-template-columns: 1fr 1fr 1fr;
+    gap: 8px; margin-bottom: 24px;
+  }
+  .footer-link {
+    font-size: 12px; color: var(--text-dim);
+    text-decoration: none; padding: 4px 0;
+    transition: color 0.2s;
+  }
+  .footer-link:hover { color: var(--gold); }
+
+  .social-grid {
+    display: flex; gap: 10px; margin-bottom: 20px; flex-wrap: wrap;
+  }
+  .social-btn {
+    display: flex; align-items: center; gap: 6px;
+    background: var(--surface2); border: 1px solid var(--border);
+    border-radius: 20px; padding: 7px 14px;
+    font-size: 12px; color: var(--text-dim);
+    text-decoration: none; font-weight: 500;
+    transition: all 0.2s;
+  }
+  .social-btn:hover { border-color: var(--gold); color: var(--gold); }
+  .social-icon { font-size: 14px; }
+
+  .footer-bottom {
+    border-top: 1px solid var(--border);
+    padding-top: 16px;
+    display: flex; align-items: center; justify-content: space-between;
+    flex-wrap: wrap; gap: 8px;
+  }
+  .footer-copy { font-size: 11px; color: var(--text-dim); }
+  .footer-legal { display: flex; gap: 12px; }
+  .footer-legal a { font-size: 11px; color: var(--text-dim); text-decoration: none; }
+  .footer-legal a:hover { color: var(--gold); }
+
+  /* ─── BOTTOM NAV ─── */
+  .bottom-nav {
+    position: fixed; bottom: 0; left: 0; right: 0; z-index: 100;
+    background: rgba(14,14,14,0.97);
+    border-top: 1px solid var(--border);
+    backdrop-filter: blur(16px);
+    display: flex; padding: 0 0 env(safe-area-inset-bottom);
+  }
+  .nav-item {
+    flex: 1; display: flex; flex-direction: column;
+    align-items: center; justify-content: center;
+    padding: 10px 0; gap: 4px;
+    cursor: pointer; color: var(--text-dim);
+    transition: color 0.2s; text-decoration: none;
+    border: none; background: none;
+  }
+  .nav-item.active { color: var(--gold); }
+  .nav-item svg { width: 22px; height: 22px; }
+  .nav-label { font-size: 10px; font-weight: 600; font-family: 'Syne', sans-serif; letter-spacing: 0.3px; }
+
+  /* ─── DIVIDER ─── */
+  .divider {
+    height: 1px; background: var(--border);
+    margin: 0 16px 32px;
+  }
+
+  /* ─── FEATURED EAST AFRICA ─── */
+  .east-africa-banner {
+    margin: 0 16px 16px;
+    border-radius: 16px; overflow: hidden;
+    position: relative; padding: 24px 20px;
+    background: linear-gradient(135deg, #0a1a10 0%, #0d2e1a 40%, #0a1a2e 100%);
+    border: 1px solid rgba(26,122,62,0.3);
+  }
+  .ea-accent {
+    position: absolute; top: -30px; right: -30px;
+    width: 150px; height: 150px;
+    background: radial-gradient(circle, rgba(26,122,62,0.3) 0%, transparent 70%);
+  }
+  .ea-label {
+    font-size: 11px; font-weight: 700; color: #4CAF50;
+    letter-spacing: 2px; text-transform: uppercase;
+    font-family: 'Syne', sans-serif; margin-bottom: 6px;
+    display: flex; align-items: center; gap: 6px;
+  }
+  .ea-title {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 32px; letter-spacing: 2px; margin-bottom: 8px;
+  }
+  .ea-desc { font-size: 12px; color: var(--text-dim); line-height: 1.5; max-width: 260px; margin-bottom: 14px; }
+  .btn-ea {
+    display: inline-flex; align-items: center; gap: 6px;
+    background: rgba(26,122,62,0.25);
+    border: 1px solid rgba(26,122,62,0.5);
+    color: #4CAF50; padding: 8px 18px; border-radius: 20px;
+    font-size: 12px; font-weight: 700; font-family: 'Syne', sans-serif;
+    cursor: pointer; transition: all 0.2s;
+  }
+  .btn-ea:hover { background: rgba(26,122,62,0.4); }
+
+  /* ─── ZA SPOTLIGHT ─── */
+  .za-spotlight {
+    margin: 0 16px 16px;
+    border-radius: 16px; overflow: hidden;
+    position: relative; padding: 24px 20px;
+    background: linear-gradient(135deg, #1a0a2e 0%, #2d1040 40%, #1a0a1a 100%);
+    border: 1px solid rgba(122,45,138,0.3);
+  }
+  .za-label {
+    font-size: 11px; font-weight: 700; color: #9C27B0;
+    letter-spacing: 2px; text-transform: uppercase;
+    font-family: 'Syne', sans-serif; margin-bottom: 6px;
+    display: flex; align-items: center; gap: 6px;
+  }
+  .za-title {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 32px; letter-spacing: 2px; margin-bottom: 8px;
+  }
+  .za-desc { font-size: 12px; color: var(--text-dim); line-height: 1.5; max-width: 260px; margin-bottom: 14px; }
+  .btn-za {
+    display: inline-flex; align-items: center; gap: 6px;
+    background: rgba(122,45,138,0.25);
+    border: 1px solid rgba(122,45,138,0.5);
+    color: #CE93D8; padding: 8px 18px; border-radius: 20px;
+    font-size: 12px; font-weight: 700; font-family: 'Syne', sans-serif;
+    cursor: pointer; transition: all 0.2s;
+  }
+  .btn-za:hover { background: rgba(122,45,138,0.4); }
+
+  /* ─── ANIMATIONS ─── */
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(20px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+  .hero-content > * { animation: fadeUp 0.6s ease both; }
+  .hero-content > *:nth-child(1) { animation-delay: 0.1s; }
+  .hero-content > *:nth-child(2) { animation-delay: 0.2s; }
+  .hero-content > *:nth-child(3) { animation-delay: 0.3s; }
+  .hero-content > *:nth-child(4) { animation-delay: 0.4s; }
+  .hero-content > *:nth-child(5) { animation-delay: 0.5s; }
+
+  /* ─── SEARCH OVERLAY ─── */
+  .search-overlay {
+    position: fixed; inset: 0; z-index: 200;
+    background: rgba(10,10,10,0.97);
+    backdrop-filter: blur(20px);
+    display: flex; flex-direction: column;
+    padding: 20px;
+    transform: translateY(-100%);
+    transition: transform 0.35s cubic-bezier(0.77,0,0.175,1);
+  }
+  .search-overlay.open { transform: translateY(0); }
+  .search-bar {
+    display: flex; align-items: center; gap: 12px;
+    background: var(--surface2);
+    border: 1px solid var(--border); border-radius: 12px;
+    padding: 12px 16px; margin-bottom: 20px; margin-top: 60px;
+  }
+  .search-input {
+    flex: 1; background: none; border: none; outline: none;
+    color: var(--text); font-size: 16px; font-family: 'DM Sans', sans-serif;
+  }
+  .search-input::placeholder { color: var(--text-dim); }
+  .search-close {
+    background: none; border: none; color: var(--text-dim);
+    cursor: pointer; font-size: 20px; padding: 4px;
+  }
+  .search-trending h3 {
+    font-family: 'Syne', sans-serif; font-size: 13px; font-weight: 700;
+    color: var(--text-dim); text-transform: uppercase; letter-spacing: 1px;
+    margin-bottom: 12px;
+  }
+  .trending-chips { display: flex; flex-wrap: wrap; gap: 8px; }
+  .chip {
+    background: var(--surface2); border: 1px solid var(--border);
+    border-radius: 20px; padding: 7px 14px;
+    font-size: 13px; color: var(--text-dim);
+    cursor: pointer; transition: all 0.2s;
+  }
+  .chip:hover { border-color: var(--gold); color: var(--gold); }
+
+  /* ─── RESPONSIVE ─── */
+  @media (max-width: 380px) {
+    nav { display: none; }
+    .genre-grid { grid-template-columns: repeat(2, 1fr); }
+    .footer-top { grid-template-columns: 1fr; }
+  }
+</style>
+</head>
+<body>
+
+<!-- HEADER -->
+<header id="header">
+  <a href="#" class="logo"><span>4</span>AFRICA</a>
+  <nav>
+    <a href="#" class="active">Home</a>
+    <a href="#">Movies</a>
+    <a href="#">Series</a>
+    <a href="#">Live</a>
+  </nav>
+  <div class="header-actions">
+    <button class="btn-icon" onclick="toggleSearch()" aria-label="Search">
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.35-4.35"/></svg>
+    </button>
+    <button class="btn-signin">Sign In</button>
+  </div>
+</header>
+
+<!-- SEARCH OVERLAY -->
+<div class="search-overlay" id="searchOverlay">
+  <div class="search-bar">
+    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#9A9080" stroke-width="2.5"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.35-4.35"/></svg>
+    <input class="search-input" placeholder="Search movies, actors, directors…" id="searchInput">
+    <button class="search-close" onclick="toggleSearch()">✕</button>
+  </div>
+  <div class="search-trending">
+    <h3>🔥 Trending Searches</h3>
+    <div class="trending-chips">
+      <div class="chip">King of Boys</div>
+      <div class="chip">Supa Modo</div>
+      <div class="chip">Rafiki</div>
+      <div class="chip">Lionheart</div>
+      <div class="chip">Isibaya</div>
+      <div class="chip">Moolaadé</div>
+      <div class="chip">Nollywood</div>
+      <div class="chip">East African</div>
+      <div class="chip">Amira</div>
+      <div class="chip">Sugar Rush</div>
+    </div>
+  </div>
+</div>
+
+<!-- HERO SLIDER -->
+<div class="hero" id="hero">
+  <div class="hero-slides" id="heroSlides">
+    <!-- Slide 1: Nigeria -->
+    <div class="hero-slide slide-ng active">
+      <div class="hero-bg"></div>
+      <!-- Actor: Powerful Nigerian woman in elegant agbada-inspired outfit -->
+      <div class="hero-actor">
+        <svg viewBox="0 0 320 600" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <!-- Glow halo -->
+          <ellipse cx="160" cy="120" rx="90" ry="90" fill="url(#halo_ng)" opacity="0.18"/>
+          <!-- Body shadow -->
+          <ellipse cx="160" cy="590" rx="80" ry="12" fill="rgba(0,0,0,0.4)"/>
+          <!-- Outfit — regal flowing agbada, deep crimson & gold -->
+          <!-- Base robe -->
+          <path d="M80 320 Q60 400 50 590 L270 590 Q260 400 240 320 Q210 380 160 390 Q110 380 80 320Z" fill="url(#robe_ng)"/>
+          <!-- Agbada wide sleeves -->
+          <path d="M80 320 Q30 300 10 340 Q40 360 80 350Z" fill="#8B1A1A" opacity="0.9"/>
+          <path d="M240 320 Q290 300 310 340 Q280 360 240 350Z" fill="#8B1A1A" opacity="0.9"/>
+          <!-- Gold trim on robe -->
+          <path d="M80 320 Q110 380 160 390 Q210 380 240 320" stroke="#E8A923" stroke-width="2.5" fill="none" opacity="0.8"/>
+          <line x1="160" y1="390" x2="160" y2="590" stroke="#E8A923" stroke-width="1.5" opacity="0.4"/>
+          <!-- Neck -->
+          <rect x="148" y="240" width="24" height="50" rx="10" fill="#3D1A00"/>
+          <!-- Head -->
+          <ellipse cx="160" cy="185" rx="52" ry="60" fill="#2C1200"/>
+          <!-- Face shading — deep warm brown skin -->
+          <ellipse cx="160" cy="195" rx="44" ry="50" fill="#4A2000"/>
+          <!-- Eye sockets -->
+          <ellipse cx="144" cy="188" rx="10" ry="8" fill="#3A1800"/>
+          <ellipse cx="176" cy="188" rx="10" ry="8" fill="#3A1800"/>
+          <!-- Eyes -->
+          <ellipse cx="144" cy="188" rx="7" ry="6" fill="#1A0800"/>
+          <ellipse cx="176" cy="188" rx="7" ry="6" fill="#1A0800"/>
+          <circle cx="146" cy="186" r="2" fill="white" opacity="0.9"/>
+          <circle cx="178" cy="186" r="2" fill="white" opacity="0.9"/>
+          <!-- Nose -->
+          <path d="M155 198 Q160 208 165 198" stroke="#2C1200" stroke-width="1.5" fill="none"/>
+          <!-- Lips — full, confident -->
+          <path d="M148 215 Q160 224 172 215" fill="#7A2020"/>
+          <path d="M148 215 Q160 212 172 215" fill="#5A1818"/>
+          <!-- Cheekbones highlight -->
+          <ellipse cx="135" cy="200" rx="12" ry="7" fill="#6A3010" opacity="0.4"/>
+          <ellipse cx="185" cy="200" rx="12" ry="7" fill="#6A3010" opacity="0.4"/>
+          <!-- Gele headwrap — stunning deep red & gold -->
+          <path d="M108 160 Q110 110 160 105 Q210 110 212 160 Q200 140 160 138 Q120 140 108 160Z" fill="#8B1A1A"/>
+          <path d="M108 160 Q90 145 95 130 Q110 115 160 110 Q210 115 225 130 Q230 145 212 160" fill="#6B0A0A"/>
+          <!-- Gele peak/bow -->
+          <path d="M140 110 Q160 85 180 110 Q170 105 160 108 Q150 105 140 110Z" fill="#C0392B"/>
+          <path d="M155 108 Q160 90 165 108" fill="#E8A923" opacity="0.7"/>
+          <!-- Gold gele trim -->
+          <path d="M108 160 Q110 148 130 142 Q160 138 190 142 Q210 148 212 160" stroke="#E8A923" stroke-width="2" fill="none" opacity="0.8"/>
+          <!-- Necklace — chunky gold beads -->
+          <ellipse cx="160" cy="250" rx="28" ry="6" fill="none" stroke="#E8A923" stroke-width="3" opacity="0.9"/>
+          <circle cx="132" cy="250" r="4" fill="#E8A923"/><circle cx="145" cy="247" r="4" fill="#E8A923"/>
+          <circle cx="160" cy="246" r="5" fill="#E8A923"/><circle cx="175" cy="247" r="4" fill="#E8A923"/>
+          <circle cx="188" cy="250" r="4" fill="#E8A923"/>
+          <!-- Confident pose — one hand on hip (right) -->
+          <path d="M230 320 Q250 340 248 380 Q240 400 235 420" stroke="#2C1200" stroke-width="18" stroke-linecap="round" fill="none"/>
+          <ellipse cx="238" cy="428" rx="10" ry="8" fill="#2C1200"/>
+          <!-- Left arm down -->
+          <path d="M90 320 Q70 350 72 390 Q75 415 78 435" stroke="#2C1200" stroke-width="18" stroke-linecap="round" fill="none"/>
+          <ellipse cx="76" cy="442" rx="10" ry="8" fill="#2C1200"/>
+          <!-- Gold ring on right hand -->
+          <circle cx="235" cy="422" r="5" fill="none" stroke="#E8A923" stroke-width="2"/>
+          <!-- Gradient defs -->
+          <defs>
+            <radialGradient id="halo_ng" cx="50%" cy="50%" r="50%">
+              <stop offset="0%" stop-color="#E8A923" stop-opacity="1"/>
+              <stop offset="100%" stop-color="#E8A923" stop-opacity="0"/>
+            </radialGradient>
+            <linearGradient id="robe_ng" x1="0%" y1="0%" x2="100%" y2="100%">
+              <stop offset="0%" stop-color="#6B0A0A"/>
+              <stop offset="40%" stop-color="#8B1A1A"/>
+              <stop offset="100%" stop-color="#3D0000"/>
+            </linearGradient>
+          </defs>
+        </svg>
+      </div>
+      <div class="actor-tag">
+        <div class="actor-tag-name">Adaeze Onuigbo</div>
+        <div class="actor-tag-role">as Alhaja Eniola Salami</div>
+      </div>
+      <div class="hero-content">
+        <div class="hero-badge"><span class="dot"></span>🇳🇬 Nollywood Blockbuster</div>
+        <h1 class="hero-title">King of<br>Boys III</h1>
+        <div class="hero-meta">
+          <span class="hero-rating">★ 9.1</span>
+          <span class="meta-sep">|</span>
+          <span class="hero-meta-item">Crime · Drama</span>
+          <span class="meta-sep">|</span>
+          <span class="hero-meta-item">2h 28m</span>
+        </div>
+        <p class="hero-desc">Alhaja Eniola Salami rises once more in Lagos' brutal underworld, forging new alliances and deadly enemies in her relentless quest for power.</p>
+        <div class="hero-actions">
+          <button class="btn-watch">▶ Watch Now</button>
+          <button class="btn-watchlist">+ Watchlist</button>
+        </div>
+      </div>
+    </div>
+    <!-- Slide 2: Kenya -->
+    <div class="hero-slide slide-ke">
+      <div class="hero-bg"></div>
+      <div class="hero-content">
+        <div class="hero-badge"><span class="dot"></span>🇰🇪 Kenya · Featured</div>
+        <h1 class="hero-title">Nairobi<br>Noir</h1>
+        <div class="hero-meta">
+          <span class="hero-rating">★ 8.4</span>
+          <span class="meta-sep">|</span>
+          <span class="hero-meta-item">Thriller · Action</span>
+          <span class="meta-sep">|</span>
+          <span class="hero-meta-item">1h 55m</span>
+        </div>
+        <p class="hero-desc">When a detective disappears in downtown Nairobi, his daughter must navigate the city's shadow networks to uncover the truth buried deep in its streets.</p>
+        <div class="hero-actions">
+          <button class="btn-watch">▶ Watch Now</button>
+          <button class="btn-watchlist">+ Watchlist</button>
+        </div>
+      </div>
+    </div>
+    <!-- Slide 2: Kenya -->
+    <div class="hero-slide slide-ke">
+      <div class="hero-bg"></div>
+      <!-- Actor: Kenyan male detective, leather jacket, intense gaze -->
+      <div class="hero-actor">
+        <svg viewBox="0 0 320 600" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <defs>
+            <radialGradient id="halo_ke" cx="50%" cy="50%" r="50%"><stop offset="0%" stop-color="#1A7A3E" stop-opacity="1"/><stop offset="100%" stop-color="#1A7A3E" stop-opacity="0"/></radialGradient>
+            <linearGradient id="jacket_ke" x1="0%" y1="0%" x2="100%" y2="100%"><stop offset="0%" stop-color="#1A1A1A"/><stop offset="60%" stop-color="#2D2D2D"/><stop offset="100%" stop-color="#0A0A0A"/></linearGradient>
+          </defs>
+          <ellipse cx="160" cy="590" rx="75" ry="11" fill="rgba(0,0,0,0.4)"/>
+          <ellipse cx="160" cy="120" rx="80" ry="80" fill="url(#halo_ke)" opacity="0.15"/>
+          <path d="M75 290 Q55 380 48 590 L272 590 Q265 380 245 290 Q215 360 160 372 Q105 360 75 290Z" fill="url(#jacket_ke)"/>
+          <path d="M160 290 L140 320 L130 400 L160 380Z" fill="#111"/>
+          <path d="M160 290 L180 320 L190 400 L160 380Z" fill="#111"/>
+          <rect x="148" y="270" width="24" height="30" rx="4" fill="#2A3A2A"/>
+          <rect x="90" y="370" width="140" height="10" rx="4" fill="#1A1A1A" opacity="0.6"/>
+          <rect x="150" y="235" width="20" height="45" rx="9" fill="#2A1200"/>
+          <ellipse cx="160" cy="180" rx="50" ry="58" fill="#1E0C00"/>
+          <ellipse cx="160" cy="190" rx="42" ry="48" fill="#3A1A00"/>
+          <path d="M118 168 Q140 160 160 162 Q180 160 202 168" fill="#2A1200" opacity="0.6"/>
+          <ellipse cx="145" cy="180" rx="9" ry="7" fill="#2A1200"/>
+          <ellipse cx="175" cy="180" rx="9" ry="7" fill="#2A1200"/>
+          <ellipse cx="145" cy="180" rx="7" ry="5.5" fill="#0D0500"/>
+          <ellipse cx="175" cy="180" rx="7" ry="5.5" fill="#0D0500"/>
+          <circle cx="147" cy="178" r="2" fill="white" opacity="0.85"/>
+          <circle cx="177" cy="178" r="2" fill="white" opacity="0.85"/>
+          <path d="M136 170 Q145 165 154 168" stroke="#1A0800" stroke-width="3" stroke-linecap="round" fill="none"/>
+          <path d="M166 168 Q175 165 184 170" stroke="#1A0800" stroke-width="3" stroke-linecap="round" fill="none"/>
+          <path d="M153 192 Q157 200 160 200 Q163 200 167 192" stroke="#2A1200" stroke-width="1.5" fill="none"/>
+          <ellipse cx="155" cy="200" rx="5" ry="3" fill="#2A1200" opacity="0.5"/>
+          <ellipse cx="165" cy="200" rx="5" ry="3" fill="#2A1200" opacity="0.5"/>
+          <path d="M148 212 Q160 220 172 212" fill="#5A2A10"/>
+          <path d="M148 212 Q160 209 172 212" fill="#3A1A08"/>
+          <path d="M110 168 Q108 130 130 115 Q160 105 190 115 Q212 130 210 168 Q200 148 160 145 Q120 148 110 168Z" fill="#0D0500"/>
+          <path d="M125 228 Q140 240 160 242 Q180 240 195 228" fill="#1A0800" opacity="0.5"/>
+          <path d="M75 290 Q48 310 42 350 Q45 380 60 395" stroke="#1A1A1A" stroke-width="22" stroke-linecap="round" fill="none"/>
+          <path d="M60 395 Q100 380 140 390" stroke="#1A1A1A" stroke-width="16" stroke-linecap="round" fill="none"/>
+          <path d="M245 290 Q272 310 278 350 Q275 380 260 395" stroke="#1A1A1A" stroke-width="22" stroke-linecap="round" fill="none"/>
+          <path d="M260 395 Q220 380 180 390" stroke="#1A1A1A" stroke-width="16" stroke-linecap="round" fill="none"/>
+          <ellipse cx="135" cy="392" rx="12" ry="9" fill="#2A1200"/>
+          <ellipse cx="185" cy="392" rx="12" ry="9" fill="#2A1200"/>
+          <rect x="192" y="305" width="22" height="18" rx="4" fill="#E8A923" opacity="0.85"/>
+          <ellipse cx="203" cy="314" rx="7" ry="5" fill="#C49020" opacity="0.7"/>
+          <text x="203" y="317" font-size="7" fill="#0A0A0A" text-anchor="middle" font-weight="bold">DCI</text>
+        </svg>
+      </div>
+      <div class="actor-tag">
+        <div class="actor-tag-name">Kofi Mensah Oduya</div>
+        <div class="actor-tag-role">as Detective Kariuki</div>
+      </div>
+      <div class="hero-content">
+        <div class="hero-badge"><span class="dot"></span>🇰🇪 Kenya · Featured</div>
+        <h1 class="hero-title">Nairobi<br>Noir</h1>
+        <div class="hero-meta">
+          <span class="hero-rating">★ 8.4</span>
+          <span class="meta-sep">|</span>
+          <span class="hero-meta-item">Thriller · Action</span>
+          <span class="meta-sep">|</span>
+          <span class="hero-meta-item">1h 55m</span>
+        </div>
+        <p class="hero-desc">When a detective disappears in downtown Nairobi, his daughter must navigate the city's shadow networks to uncover the truth buried deep in its streets.</p>
+        <div class="hero-actions">
+          <button class="btn-watch">▶ Watch Now</button>
+          <button class="btn-watchlist">+ Watchlist</button>
+        </div>
+      </div>
+    </div>
+    <!-- Slide 3: South Africa -->
+    <div class="hero-slide slide-za">
+      <div class="hero-bg"></div>
+      <!-- Actor: South African woman journalist, blazer, natural hair -->
+      <div class="hero-actor">
+        <svg viewBox="0 0 320 600" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <defs>
+            <radialGradient id="halo_za" cx="50%" cy="50%" r="50%"><stop offset="0%" stop-color="#7A2D8A" stop-opacity="1"/><stop offset="100%" stop-color="#7A2D8A" stop-opacity="0"/></radialGradient>
+            <linearGradient id="blazer_za" x1="0%" y1="0%" x2="100%" y2="100%"><stop offset="0%" stop-color="#2A1A3D"/><stop offset="50%" stop-color="#3D1A5C"/><stop offset="100%" stop-color="#1A0A2E"/></linearGradient>
+          </defs>
+          <ellipse cx="160" cy="590" rx="75" ry="11" fill="rgba(0,0,0,0.4)"/>
+          <ellipse cx="160" cy="115" rx="85" ry="85" fill="url(#halo_za)" opacity="0.18"/>
+          <!-- Blazer / body -->
+          <path d="M78 295 Q58 390 50 590 L270 590 Q262 390 242 295 Q212 368 160 378 Q108 368 78 295Z" fill="url(#blazer_za)"/>
+          <!-- White shirt panel -->
+          <path d="M148 275 L152 380 L168 380 L172 275 Q165 285 160 286 Q155 285 148 275Z" fill="#E8E0D0" opacity="0.85"/>
+          <!-- Blazer lapels -->
+          <path d="M160 280 L135 320 L128 395 L158 375Z" fill="#2A1A3D"/>
+          <path d="M160 280 L185 320 L192 395 L162 375Z" fill="#2A1A3D"/>
+          <!-- Neck -->
+          <rect x="149" y="238" width="22" height="46" rx="10" fill="#3A2010"/>
+          <!-- Head -->
+          <ellipse cx="160" cy="182" rx="50" ry="57" fill="#20100A"/>
+          <ellipse cx="160" cy="192" rx="43" ry="48" fill="#3D2010"/>
+          <!-- Face features -->
+          <ellipse cx="145" cy="183" rx="9" ry="7.5" fill="#2D1808"/>
+          <ellipse cx="175" cy="183" rx="9" ry="7.5" fill="#2D1808"/>
+          <ellipse cx="145" cy="183" rx="6.5" ry="5.5" fill="#0A0500"/>
+          <ellipse cx="175" cy="183" rx="6.5" ry="5.5" fill="#0A0500"/>
+          <circle cx="147" cy="181" r="2" fill="white" opacity="0.9"/>
+          <circle cx="177" cy="181" r="2" fill="white" opacity="0.9"/>
+          <!-- Lashes -->
+          <path d="M136 176 Q145 172 154 175" stroke="#1A0A00" stroke-width="2" stroke-linecap="round" fill="none"/>
+          <path d="M166 175 Q175 172 184 176" stroke="#1A0A00" stroke-width="2" stroke-linecap="round" fill="none"/>
+          <path d="M154 196 Q157 204 160 204 Q163 204 166 196" stroke="#2A1200" stroke-width="1.5" fill="none"/>
+          <ellipse cx="155" cy="203" rx="4.5" ry="3" fill="#2D1400" opacity="0.6"/>
+          <ellipse cx="165" cy="203" rx="4.5" ry="3" fill="#2D1400" opacity="0.6"/>
+          <path d="M147 217 Q160 226 173 217" fill="#8B3A3A"/>
+          <path d="M147 217 Q160 213 173 217" fill="#6B2A2A"/>
+          <!-- Natural afro hair -->
+          <ellipse cx="160" cy="148" rx="65" ry="52" fill="#0D0500"/>
+          <ellipse cx="112" cy="165" rx="28" ry="32" fill="#0D0500"/>
+          <ellipse cx="208" cy="165" rx="28" ry="32" fill="#0D0500"/>
+          <ellipse cx="160" cy="120" rx="55" ry="40" fill="#150800"/>
+          <!-- Hair texture hint -->
+          <path d="M105 145 Q115 135 128 140" stroke="#1A0A00" stroke-width="2" fill="none" opacity="0.6"/>
+          <path d="M192 145 Q202 135 212 140" stroke="#1A0A00" stroke-width="2" fill="none" opacity="0.6"/>
+          <!-- Cheekbones -->
+          <ellipse cx="132" cy="202" rx="13" ry="8" fill="#5A3020" opacity="0.35"/>
+          <ellipse cx="188" cy="202" rx="13" ry="8" fill="#5A3020" opacity="0.35"/>
+          <!-- Arms — one holding notepad, one at side -->
+          <path d="M78 295 Q50 315 44 360 Q46 395 55 415" stroke="#2A1A3D" stroke-width="22" stroke-linecap="round" fill="none"/>
+          <ellipse cx="53" cy="422" rx="11" ry="9" fill="#3A2010"/>
+          <!-- Notepad in left hand -->
+          <rect x="28" y="415" width="40" height="52" rx="5" fill="#E8E0D0" opacity="0.9"/>
+          <line x1="35" y1="427" x2="61" y2="427" stroke="#9A9080" stroke-width="1.5"/>
+          <line x1="35" y1="435" x2="61" y2="435" stroke="#9A9080" stroke-width="1.5"/>
+          <line x1="35" y1="443" x2="55" y2="443" stroke="#9A9080" stroke-width="1.5"/>
+          <path d="M242 295 Q270 315 276 360 Q274 395 265 415" stroke="#2A1A3D" stroke-width="22" stroke-linecap="round" fill="none"/>
+          <ellipse cx="267" cy="422" rx="11" ry="9" fill="#3A2010"/>
+          <!-- Purple ear studs -->
+          <circle cx="110" cy="210" r="5" fill="#9B59B6"/>
+          <circle cx="210" cy="210" r="5" fill="#9B59B6"/>
+        </svg>
+      </div>
+      <div class="actor-tag">
+        <div class="actor-tag-name">Nandi Dlamini</div>
+        <div class="actor-tag-role">as Journalist Thandi Mokoena</div>
+      </div>
+      <div class="hero-content">
+        <div class="hero-badge"><span class="dot"></span>🇿🇦 South Africa · Spotlight</div>
+        <h1 class="hero-title">Cape<br>Shadows</h1>
+        <div class="hero-meta">
+          <span class="hero-rating">★ 8.7</span>
+          <span class="meta-sep">|</span>
+          <span class="hero-meta-item">Mystery · Drama</span>
+          <span class="meta-sep">|</span>
+          <span class="hero-meta-item">2h 05m</span>
+        </div>
+        <p class="hero-desc">A Cape Town journalist investigates a string of disappearances, uncovering a conspiracy that reaches into the highest offices of power.</p>
+        <div class="hero-actions">
+          <button class="btn-watch">▶ Watch Now</button>
+          <button class="btn-watchlist">+ Watchlist</button>
+        </div>
+      </div>
+    </div>
+      <div class="hero-content">
+        <div class="hero-badge"><span class="dot"></span>🇿🇦 South Africa · Spotlight</div>
+        <h1 class="hero-title">Cape<br>Shadows</h1>
+        <div class="hero-meta">
+          <span class="hero-rating">★ 8.7</span>
+          <span class="meta-sep">|</span>
+          <span class="hero-meta-item">Mystery · Drama</span>
+          <span class="meta-sep">|</span>
+          <span class="hero-meta-item">2h 05m</span>
+        </div>
+        <p class="hero-desc">A Cape Town journalist investigates a string of disappearances, uncovering a conspiracy that reaches into the highest offices of power.</p>
+        <div class="hero-actions">
+          <button class="btn-watch">▶ Watch Now</button>
+          <button class="btn-watchlist">+ Watchlist</button>
+        </div>
+      </div>
+    </div>
+    <!-- Slide 4: Ghana -->
+    <div class="hero-slide slide-gh">
+      <div class="hero-bg"></div>
+      <div class="hero-content">
+        <div class="hero-badge"><span class="dot"></span>🇬🇭 Ghana · Rising</div>
+        <h1 class="hero-title">Accra<br>Gold</h1>
+        <div class="hero-meta">
+          <span class="hero-rating">★ 8.2</span>
+          <span class="meta-sep">|</span>
+          <span class="hero-meta-item">Historical · Drama</span>
+          <span class="meta-sep">|</span>
+          <span class="hero-meta-item">2h 12m</span>
+        </div>
+        <p class="hero-desc">The epic saga of a Ghanaian trading dynasty across three generations — from the colonial era to independence and the modern hustle of Accra.</p>
+        <div class="hero-actions">
+          <button class="btn-watch">▶ Watch Now</button>
+          <button class="btn-watchlist">+ Watchlist</button>
+        </div>
+      </div>
+    </div>
+    <!-- Slide 5: Senegal -->
+    <div class="hero-slide slide-sn">
+      <div class="hero-bg"></div>
+      <div class="hero-content">
+        <div class="hero-badge"><span class="dot"></span>🇸🇳 Sénégal · Auteur</div>
+        <h1 class="hero-title">Dakar<br>Dreams</h1>
+        <div class="hero-meta">
+          <span class="hero-rating">★ 8.9</span>
+          <span class="meta-sep">|</span>
+          <span class="hero-meta-item">Art House · Romance</span>
+          <span class="meta-sep">|</span>
+          <span class="hero-meta-item">1h 48m</span>
+        </div>
+        <p class="hero-desc">A breathtaking journey through Dakar's vibrant culture as two young musicians cross paths and fall in love against the backdrop of the Atlantic coast.</p>
+        <div class="hero-actions">
+          <button class="btn-watch">▶ Watch Now</button>
+          <button class="btn-watchlist">+ Watchlist</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Dot Indicators -->
+  <div class="hero-dots" id="heroDots">
+    <div class="hero-dot active" onclick="goToSlide(0)"></div>
+    <div class="hero-dot" onclick="goToSlide(1)"></div>
+    <div class="hero-dot" onclick="goToSlide(2)"></div>
+    <div class="hero-dot" onclick="goToSlide(3)"></div>
+    <div class="hero-dot" onclick="goToSlide(4)"></div>
+  </div>
+</div>
+
+<!-- LOCATION BANNER -->
+<div class="location-banner">
+  <div class="location-flag">🇳🇬</div>
+  <div class="location-text">
+    <strong>Good evening, Lagos!</strong>
+    <span>We've curated the best of Nollywood just for you</span>
+  </div>
+  <button class="btn-explore-local">Explore</button>
+</div>
+
+<!-- NOLLYWOOD HOT -->
+<div class="section">
+  <div class="section-header">
+    <h2 class="section-title"><span class="flag">🇳🇬</span> Nigeria · Nollywood Hot</h2>
+    <a href="#" class="section-see-all">See all →</a>
+  </div>
+  <div class="cards-scroll">
+    <div class="movie-card"><div class="card-poster" style="background:linear-gradient(135deg,#7a2e00,#c45500)"><div class="card-country-badge">NG</div><div class="card-new-badge">HOT</div><div class="card-play"><svg width="12" height="12" viewBox="0 0 24 24" fill="#0A0A0A"><polygon points="5 3 19 12 5 21 5 3"/></svg></div></div><div class="card-title">Sugar Rush 2</div><div class="card-meta"><span class="card-rating">★ 8.4</span><span>· Comedy</span></div></div>
+    <div class="movie-card"><div class="card-poster" style="background:linear-gradient(135deg,#8B0000,#c0392b)"><div class="card-country-badge">NG</div><div class="card-play"><svg width="12" height="12" viewBox="0 0 24 24" fill="#0A0A0A"><polygon points="5 3 19 12 5 21 5 3"/></svg></div></div><div class="card-title">Omo Ghetto: The Saga</div><div class="card-meta"><span class="card-rating">★ 7.9</span><span>· Action</span></div></div>
+    <div class="movie-card"><div class="card-poster" style="background:linear-gradient(135deg,#2c3e50,#3498db)"><div class="card-country-badge">NG</div><div class="card-play"><svg width="12" height="12" viewBox="0 0 24 24" fill="#0A0A0A"><polygon points="5 3 19 12 5 21 5 3"/></svg></div></div><div class="card-title">Lionheart</div><div class="card-meta"><span class="card-rating">★ 8.1</span><span>· Drama</span></div></div>
+    <div class="movie-card"><div class="card-poster" style="background:linear-gradient(135deg,#1a7a3e,#27ae60)"><div class="card-country-badge">NG</div><div class="card-new-badge">NEW</div><div class="card-play"><svg width="12" height="12" viewBox="0 0 24 24" fill="#0A0A0A"><polygon points="5 3 19 12 5 21 5 3"/></svg></div></div><div class="card-title">Swallow</div><div class="card-meta"><span class="card-rating">★ 8.6</span><span>· Thriller</span></div></div>
+    <div class="movie-card"><div class="card-poster" style="background:linear-gradient(135deg,#6b0080,#9b59b6)"><div class="card-country-badge">NG</div><div class="card-play"><svg width="12" height="12" viewBox="0 0 24 24" fill="#0A0A0A"><polygon points="5 3 19 12 5 21 5 3"/></svg></div></div><div class="card-title">Mumu Button</div><div class="card-meta"><span class="card-rating">★ 7.5</span><span>· Comedy</span></div></div>
+    <div class="movie-card"><div class="card-poster" style="background:linear-gradient(135deg,#804000,#e67e22)"><div class="card-country-badge">NG</div><div class="card-play"><svg width="12" height="12" viewBox="0 0 24 24" fill="#0A0A0A"><polygon points="5 3 19 12 5 21 5 3"/></svg></div></div><div class="card-title">Oloture</div><div class="card-meta"><span class="card-rating">★ 8.8</span><span>· Drama</span></div></div>
+  </div>
+</div>
+
+<!-- NEW RELEASES -->
+<div class="section">
+  <div class="section-header">
+    <h2 class="section-title">🆕 New Releases</h2>
+    <a href="#" class="section-see-all">See all →</a>
+  </div>
+  <div class="wide-cards-scroll">
+    <div class="wide-card"><div class="wide-card-bg" style="background:linear-gradient(135deg,#3d1a00,#c45500,#8b0000)"></div><div class="wide-card-content"><span class="wide-card-country">🇳🇬 Nigeria</span><div class="wide-card-title">BLOOD & OIL</div><div class="wide-card-meta"><span>★ 8.5</span><span>·</span><span>2h 20m</span><span>·</span><span>Thriller</span></div></div></div>
+    <div class="wide-card"><div class="wide-card-bg" style="background:linear-gradient(135deg,#0a2818,#1a5c3a,#0d4025)"></div><div class="wide-card-content"><span class="wide-card-country">🇰🇪 Kenya</span><div class="wide-card-title">SUPA MODO</div><div class="wide-card-meta"><span>★ 8.9</span><span>·</span><span>1h 35m</span><span>·</span><span>Drama</span></div></div></div>
+    <div class="wide-card"><div class="wide-card-bg" style="background:linear-gradient(135deg,#2a1a00,#6b3d00,#c47a00)"></div><div class="wide-card-content"><span class="wide-card-country">🇬🇭 Ghana</span><div class="wide-card-title">THE WILL OF A PEOPLE</div><div class="wide-card-meta"><span>★ 7.8</span><span>·</span><span>1h 48m</span><span>·</span><span>Historical</span></div></div></div>
+    <div class="wide-card"><div class="wide-card-bg" style="background:linear-gradient(135deg,#1a0a2e,#3d1a5c,#7a2d8a)"></div><div class="wide-card-content"><span class="wide-card-country">🇿🇦 South Africa</span><div class="wide-card-title">INXEBA</div><div class="wide-card-meta"><span>★ 9.0</span><span>·</span><span>1h 52m</span><span>·</span><span>Drama</span></div></div></div>
+    <div class="wide-card"><div class="wide-card-bg" style="background:linear-gradient(135deg,#001a2a,#003d5c,#006b8a)"></div><div class="wide-card-content"><span class="wide-card-country">🇸🇳 Sénégal</span><div class="wide-card-title">ATLANTIQUE</div><div class="wide-card-meta"><span>★ 8.7</span><span>·</span><span>1h 46m</span><span>·</span><span>Romance</span></div></div></div>
+  </div>
+</div>
+
+<!-- BROWSE BY COUNTRY -->
+<div class="section">
+  <div class="section-header">
+    <h2 class="section-title">🌍 Browse by Country</h2>
+  </div>
+  <div class="tabs-wrapper">
+    <div class="tabs" id="countryTabs">
+      <div class="tab active" onclick="selectTab(this,'ng')">🇳🇬 Nigeria</div>
+      <div class="tab" onclick="selectTab(this,'gh')">🇬🇭 Ghana</div>
+      <div class="tab" onclick="selectTab(this,'ke')">🇰🇪 Kenya</div>
+      <div class="tab" onclick="selectTab(this,'za')">🇿🇦 South Africa</div>
+      <div class="tab" onclick="selectTab(this,'et')">🇪🇹 Ethiopia</div>
+      <div class="tab" onclick="selectTab(this,'sn')">🇸🇳 Sénégal</div>
+      <div class="tab" onclick="selectTab(this,'tz')">🇹🇿 Tanzania</div>
+      <div class="tab" onclick="selectTab(this,'eg')">🇪🇬 Egypt</div>
+      <div class="tab" onclick="selectTab(this,'ci')">🇨🇮 Côte d'Ivoire</div>
+      <div class="tab" onclick="selectTab(this,'cm')">🇨🇲 Cameroon</div>
+    </div>
+  </div>
+  <div class="cards-scroll" id="countryCards">
+    <!-- Populated by JS -->
+  </div>
+</div>
+
+<!-- BROWSE BY GENRE -->
+<div class="section">
+  <div class="section-header">
+    <h2 class="section-title">🎭 Browse by Genre</h2>
+  </div>
+  <div class="genre-grid">
+    <div class="genre-tile"><div class="genre-tile-bg genre-action-bg"></div><div class="genre-name"><span class="genre-icon">⚔️</span><span class="genre-label">Action</span></div></div>
+    <div class="genre-tile"><div class="genre-tile-bg genre-comedy-bg"></div><div class="genre-name"><span class="genre-icon">😂</span><span class="genre-label">Comedy</span></div></div>
+    <div class="genre-tile"><div class="genre-tile-bg genre-thriller-bg"></div><div class="genre-name"><span class="genre-icon">🔪</span><span class="genre-label">Thriller</span></div></div>
+    <div class="genre-tile"><div class="genre-tile-bg genre-romance-bg"></div><div class="genre-name"><span class="genre-icon">💕</span><span class="genre-label">Romance</span></div></div>
+    <div class="genre-tile"><div class="genre-tile-bg genre-historical-bg"></div><div class="genre-name"><span class="genre-icon">🏛️</span><span class="genre-label">Historical</span></div></div>
+    <div class="genre-tile"><div class="genre-tile-bg genre-spiritual-bg"></div><div class="genre-name"><span class="genre-icon">🌀</span><span class="genre-label">Spiritual</span></div></div>
+  </div>
+</div>
+
+<div class="divider"></div>
+
+<!-- EAST AFRICA PICKS -->
+<div class="east-africa-banner">
+  <div class="ea-accent"></div>
+  <div class="ea-label">🌿 Featured Region</div>
+  <div class="ea-title">East Africa Picks</div>
+  <p class="ea-desc">Discover the finest cinema from Kenya, Tanzania, Ethiopia, Uganda, and beyond — stories of resilience, beauty, and transformation.</p>
+  <button class="btn-ea">Explore East Africa →</button>
+</div>
+
+<div class="section">
+  <div class="cards-scroll">
+    <div class="movie-card"><div class="card-poster" style="background:linear-gradient(135deg,#0d3320,#1a6640)"><div class="card-country-badge">KE</div><div class="card-play"><svg width="12" height="12" viewBox="0 0 24 24" fill="#0A0A0A"><polygon points="5 3 19 12 5 21 5 3"/></svg></div></div><div class="card-title">Rafiki</div><div class="card-meta"><span class="card-rating">★ 8.9</span><span>· Romance</span></div></div>
+    <div class="movie-card"><div class="card-poster" style="background:linear-gradient(135deg,#1a4a0a,#2d8020)"><div class="card-country-badge">KE</div><div class="card-play"><svg width="12" height="12" viewBox="0 0 24 24" fill="#0A0A0A"><polygon points="5 3 19 12 5 21 5 3"/></svg></div></div><div class="card-title">Supa Modo</div><div class="card-meta"><span class="card-rating">★ 9.1</span><span>· Drama</span></div></div>
+    <div class="movie-card"><div class="card-poster" style="background:linear-gradient(135deg,#1a1a0d,#3d3d1a)"><div class="card-country-badge">ET</div><div class="card-play"><svg width="12" height="12" viewBox="0 0 24 24" fill="#0A0A0A"><polygon points="5 3 19 12 5 21 5 3"/></svg></div></div><div class="card-title">Teza</div><div class="card-meta"><span class="card-rating">★ 8.6</span><span>· Historical</span></div></div>
+    <div class="movie-card"><div class="card-poster" style="background:linear-gradient(135deg,#001a33,#003366)"><div class="card-country-badge">TZ</div><div class="card-play"><svg width="12" height="12" viewBox="0 0 24 24" fill="#0A0A0A"><polygon points="5 3 19 12 5 21 5 3"/></svg></div></div><div class="card-title">Kati Kati</div><div class="card-meta"><span class="card-rating">★ 8.0</span><span>· Mystery</span></div></div>
+    <div class="movie-card"><div class="card-poster" style="background:linear-gradient(135deg,#0d2a1a,#1a5c3a)"><div class="card-country-badge">UG</div><div class="card-new-badge">NEW</div><div class="card-play"><svg width="12" height="12" viewBox="0 0 24 24" fill="#0A0A0A"><polygon points="5 3 19 12 5 21 5 3"/></svg></div></div><div class="card-title">Kony Order</div><div class="card-meta"><span class="card-rating">★ 7.9</span><span>· Drama</span></div></div>
+  </div>
+</div>
+
+<div class="divider"></div>
+
+<!-- SOUTH AFRICA SPOTLIGHT -->
+<div class="za-spotlight">
+  <div class="za-label">💜 Spotlight</div>
+  <div class="za-title">South Africa</div>
+  <p class="za-desc">Bold, provocative, and beautifully crafted — South African cinema pushes boundaries and tells stories the world needs to hear.</p>
+  <button class="btn-za">Discover SA Films →</button>
+</div>
+
+<div class="section">
+  <div class="cards-scroll">
+    <div class="movie-card"><div class="card-poster" style="background:linear-gradient(135deg,#1a0a2e,#4a1a7a)"><div class="card-country-badge">ZA</div><div class="card-new-badge">HOT</div><div class="card-play"><svg width="12" height="12" viewBox="0 0 24 24" fill="#0A0A0A"><polygon points="5 3 19 12 5 21 5 3"/></svg></div></div><div class="card-title">Inxeba</div><div class="card-meta"><span class="card-rating">★ 9.0</span><span>· Drama</span></div></div>
+    <div class="movie-card"><div class="card-poster" style="background:linear-gradient(135deg,#2a0a0a,#7a1a1a)"><div class="card-country-badge">ZA</div><div class="card-play"><svg width="12" height="12" viewBox="0 0 24 24" fill="#0A0A0A"><polygon points="5 3 19 12 5 21 5 3"/></svg></div></div><div class="card-title">Tsotsi</div><div class="card-meta"><span class="card-rating">★ 8.8</span><span>· Crime</span></div></div>
+    <div class="movie-card"><div class="card-poster" style="background:linear-gradient(135deg,#0a1a2a,#1a3d5c)"><div class="card-country-badge">ZA</div><div class="card-play"><svg width="12" height="12" viewBox="0 0 24 24" fill="#0A0A0A"><polygon points="5 3 19 12 5 21 5 3"/></svg></div></div><div class="card-title">U-Carmen e-Khayelitsha</div><div class="card-meta"><span class="card-rating">★ 8.5</span><span>· Musical</span></div></div>
+    <div class="movie-card"><div class="card-poster" style="background:linear-gradient(135deg,#1a1a2a,#3d3d6a)"><div class="card-country-badge">ZA</div><div class="card-play"><svg width="12" height="12" viewBox="0 0 24 24" fill="#0A0A0A"><polygon points="5 3 19 12 5 21 5 3"/></svg></div></div><div class="card-title">Zulu</div><div class="card-meta"><span class="card-rating">★ 7.7</span><span>· Action</span></div></div>
+    <div class="movie-card"><div class="card-poster" style="background:linear-gradient(135deg,#0a2a0a,#1a5c1a)"><div class="card-country-badge">ZA</div><div class="card-play"><svg width="12" height="12" viewBox="0 0 24 24" fill="#0A0A0A"><polygon points="5 3 19 12 5 21 5 3"/></svg></div></div><div class="card-title">Yesterday</div><div class="card-meta"><span class="card-rating">★ 8.3</span><span>· Drama</span></div></div>
+  </div>
+</div>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-top">
+    <div class="footer-brand">
+      <a href="#" class="logo" style="margin-bottom:10px"><span>4</span>AFRICA</a>
+      <p class="footer-tagline">Africa's premiere streaming platform. Connecting the continent's greatest stories to the world.</p>
+    </div>
+    <div class="footer-offices">
+      <h4>Our Offices</h4>
+      <div class="office">
+        <div class="office-city">🇳🇬 Lagos HQ</div>
+        <div class="office-addr">Victoria Island, Lagos</div>
+      </div>
+      <div class="office">
+        <div class="office-city">🇰🇪 Nairobi</div>
+        <div class="office-addr">Westlands, Nairobi</div>
+      </div>
+      <div class="office">
+        <div class="office-city">🇿🇦 Cape Town</div>
+        <div class="office-addr">Waterfront District</div>
+      </div>
+      <div class="office">
+        <div class="office-city">🇬🇭 Accra</div>
+        <div class="office-addr">Airport Residential Area</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="footer-links">
+    <a href="#" class="footer-link">About Us</a>
+    <a href="#" class="footer-link">Careers</a>
+    <a href="#" class="footer-link">Press</a>
+    <a href="#" class="footer-link">Privacy Policy</a>
+    <a href="#" class="footer-link">Terms of Use</a>
+    <a href="#" class="footer-link">Help Center</a>
+    <a href="#" class="footer-link">Advertise</a>
+    <a href="#" class="footer-link">Partnerships</a>
+    <a href="#" class="footer-link">API</a>
+  </div>
+
+  <div class="social-grid">
+    <a href="#" class="social-btn"><span class="social-icon">📘</span>Facebook</a>
+    <a href="#" class="social-btn"><span class="social-icon">📷</span>Instagram</a>
+    <a href="#" class="social-btn"><span class="social-icon">𝕏</span>X (Twitter)</a>
+    <a href="#" class="social-btn"><span class="social-icon">▶️</span>YouTube</a>
+    <a href="#" class="social-btn"><span class="social-icon">🎵</span>TikTok</a>
+    <a href="#" class="social-btn"><span class="social-icon">💬</span>WhatsApp</a>
+  </div>
+
+  <div class="footer-bottom">
+    <p class="footer-copy">© 2025 4Africa Streaming Ltd. All rights reserved.</p>
+    <div class="footer-legal">
+      <a href="#">Cookie Settings</a>
+      <a href="#">Accessibility</a>
+    </div>
+  </div>
+</footer>
+
+<!-- BOTTOM NAV -->
+<nav class="bottom-nav">
+  <a href="#" class="nav-item active">
+    <svg viewBox="0 0 24 24" fill="currentColor"><path d="M10 20v-6h4v6h5v-8h3L12 3 2 12h3v8z"/></svg>
+    <span class="nav-label">Home</span>
+  </a>
+  <button class="nav-item" onclick="toggleSearch()">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.35-4.35"/></svg>
+    <span class="nav-label">Search</span>
+  </button>
+  <a href="#" class="nav-item">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/></svg>
+    <span class="nav-label">Browse</span>
+  </a>
+  <a href="#" class="nav-item">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+    <span class="nav-label">Downloads</span>
+  </a>
+  <a href="#" class="nav-item">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+    <span class="nav-label">Profile</span>
+  </a>
+</nav>
+
+<script>
+  // ─── HEADER SCROLL ───
+  const header = document.getElementById('header');
+  window.addEventListener('scroll', () => {
+    header.classList.toggle('scrolled', window.scrollY > 50);
+  });
+
+  // ─── HERO SLIDER ───
+  let currentSlide = 0;
+  const totalSlides = 5;
+  const slides = document.querySelectorAll('.hero-slide');
+  const dots = document.querySelectorAll('.hero-dot');
+  let autoSlide;
+
+  function goToSlide(n) {
+    slides[currentSlide].classList.remove('active');
+    dots[currentSlide].classList.remove('active');
+    currentSlide = n;
+    slides[currentSlide].classList.add('active');
+    dots[currentSlide].classList.add('active');
+    document.getElementById('heroSlides').style.transform = `translateX(-${currentSlide * 100}%)`;
+    resetAutoSlide();
+  }
+
+  function nextSlide() {
+    goToSlide((currentSlide + 1) % totalSlides);
+  }
+
+  function resetAutoSlide() {
+    clearInterval(autoSlide);
+    autoSlide = setInterval(nextSlide, 5500);
+  }
+
+  resetAutoSlide();
+
+  // Touch swipe for hero
+  let touchStartX = 0;
+  const hero = document.getElementById('hero');
+  hero.addEventListener('touchstart', e => { touchStartX = e.touches[0].clientX; }, {passive:true});
+  hero.addEventListener('touchend', e => {
+    const dx = e.changedTouches[0].clientX - touchStartX;
+    if (Math.abs(dx) > 50) dx < 0 ? nextSlide() : goToSlide((currentSlide - 1 + totalSlides) % totalSlides);
+  }, {passive:true});
+
+  // ─── SEARCH OVERLAY ───
+  function toggleSearch() {
+    const overlay = document.getElementById('searchOverlay');
+    overlay.classList.toggle('open');
+    if (overlay.classList.contains('open')) {
+      setTimeout(() => document.getElementById('searchInput').focus(), 350);
+    }
+  }
+
+  // ─── COUNTRY TABS ───
+  const countryData = {
+    ng: [
+      {title:'King of Boys III', genre:'Crime', rating:'9.1', country:'NG', bg:'linear-gradient(135deg,#7a2e00,#c45500)'},
+      {title:'Oloture', genre:'Drama', rating:'8.8', country:'NG', bg:'linear-gradient(135deg,#5c1a00,#a04000)', isNew:true},
+      {title:'Swallow', genre:'Thriller', rating:'8.6', country:'NG', bg:'linear-gradient(135deg,#2d5c00,#5a9900)'},
+      {title:'Sugar Rush 2', genre:'Comedy', rating:'8.4', country:'NG', bg:'linear-gradient(135deg,#8b0000,#d44000)'},
+      {title:'Lionheart', genre:'Drama', rating:'8.1', country:'NG', bg:'linear-gradient(135deg,#2c3e50,#3498db)'},
+    ],
+    gh: [
+      {title:'Accra Gold', genre:'Historical', rating:'8.2', country:'GH', bg:'linear-gradient(135deg,#3d2a00,#c47a00)', isNew:true},
+      {title:'Azali', genre:'Drama', rating:'8.0', country:'GH', bg:'linear-gradient(135deg,#1a3d00,#3a7a00)'},
+      {title:'The Burial of Kojo', genre:'Fantasy', rating:'8.5', country:'GH', bg:'linear-gradient(135deg,#001a3d,#003d7a)'},
+      {title:'Hotel Biafra', genre:'War', rating:'7.7', country:'GH', bg:'linear-gradient(135deg,#3d0000,#7a1a00)'},
+      {title:'Keteke', genre:'Comedy', rating:'7.9', country:'GH', bg:'linear-gradient(135deg,#3d3d00,#7a7000)'},
+    ],
+    ke: [
+      {title:'Rafiki', genre:'Romance', rating:'8.9', country:'KE', bg:'linear-gradient(135deg,#0d3320,#1a6640)', isNew:true},
+      {title:'Supa Modo', genre:'Drama', rating:'9.1', country:'KE', bg:'linear-gradient(135deg,#1a4a0a,#2d8020)'},
+      {title:'Nairobi Half Life', genre:'Crime', rating:'8.7', country:'KE', bg:'linear-gradient(135deg,#2c1810,#6b3520)'},
+      {title:'From A Whisper', genre:'Drama', rating:'8.0', country:'KE', bg:'linear-gradient(135deg,#1a2c3d,#2d4a5c)'},
+    ],
+    za: [
+      {title:'Inxeba', genre:'Drama', rating:'9.0', country:'ZA', bg:'linear-gradient(135deg,#1a0a2e,#4a1a7a)', isNew:true},
+      {title:'Tsotsi', genre:'Crime', rating:'8.8', country:'ZA', bg:'linear-gradient(135deg,#2a0a0a,#7a1a1a)'},
+      {title:'U-Carmen', genre:'Musical', rating:'8.5', country:'ZA', bg:'linear-gradient(135deg,#0a1a2a,#1a3d5c)'},
+      {title:'Yesterday', genre:'Drama', rating:'8.3', country:'ZA', bg:'linear-gradient(135deg,#0a2a0a,#1a5c1a)'},
+    ],
+    et: [
+      {title:'Teza', genre:'Historical', rating:'8.6', country:'ET', bg:'linear-gradient(135deg,#1a1a0d,#3d3d1a)'},
+      {title:'Lamb', genre:'Drama', rating:'8.4', country:'ET', bg:'linear-gradient(135deg,#0d2a1a,#1a5c3a)', isNew:true},
+      {title:'Difret', genre:'Drama', rating:'8.2', country:'ET', bg:'linear-gradient(135deg,#2a1a00,#5c3d00)'},
+      {title:'Gumuz', genre:'Adventure', rating:'7.8', country:'ET', bg:'linear-gradient(135deg,#0a1a2a,#1a3d5c)'},
+    ],
+    sn: [
+      {title:'Atlantique', genre:'Romance', rating:'8.7', country:'SN', bg:'linear-gradient(135deg,#001a2a,#003d5c)', isNew:true},
+      {title:"Moolaadé", genre:'Drama', rating:'9.0', country:'SN', bg:'linear-gradient(135deg,#2a1a00,#5c3d00)'},
+      {title:'Dakar Dreams', genre:'Music', rating:'8.3', country:'SN', bg:'linear-gradient(135deg,#0a2a3a,#1a5c6a)'},
+    ],
+    tz: [
+      {title:'Kati Kati', genre:'Mystery', rating:'8.0', country:'TZ', bg:'linear-gradient(135deg,#001a33,#003366)'},
+      {title:'Vuta N\'kuvute', genre:'Drama', rating:'8.4', country:'TZ', bg:'linear-gradient(135deg,#1a0a0a,#3d1a1a)', isNew:true},
+      {title:'Binti', genre:'Drama', rating:'7.8', country:'TZ', bg:'linear-gradient(135deg,#0a1a0a,#1a3d1a)'},
+    ],
+    eg: [
+      {title:'Clash', genre:'Drama', rating:'8.5', country:'EG', bg:'linear-gradient(135deg,#2a1a00,#7a4a00)'},
+      {title:'Sheikh Jackson', genre:'Drama', rating:'8.8', country:'EG', bg:'linear-gradient(135deg,#1a1a2a,#3d3d6a)', isNew:true},
+      {title:'The Blue Elephant', genre:'Thriller', rating:'8.3', country:'EG', bg:'linear-gradient(135deg,#001a2a,#003d5c)'},
+      {title:'Eshtebak', genre:'Thriller', rating:'7.9', country:'EG', bg:'linear-gradient(135deg,#2a0a0a,#5c1a1a)'},
+    ],
+    ci: [
+      {title:'Run', genre:'Drama', rating:'8.1', country:'CI', bg:'linear-gradient(135deg,#1a0a2a,#3d1a5c)', isNew:true},
+      {title:'Bye Bye Africa', genre:'Drama', rating:'7.9', country:'CI', bg:'linear-gradient(135deg,#0a1a2a,#1a3d5c)'},
+      {title:'Abusuan', genre:'Comedy', rating:'7.7', country:'CI', bg:'linear-gradient(135deg,#2a1a00,#5c3d00)'},
+    ],
+    cm: [
+      {title:'Tears of the Sun', genre:'Action', rating:'7.6', country:'CM', bg:'linear-gradient(135deg,#0a2a0a,#1a5c1a)'},
+      {title:'Les Saignantes', genre:'Sci-Fi', rating:'8.1', country:'CM', bg:'linear-gradient(135deg,#1a0a2a,#3d1a5c)', isNew:true},
+    ],
+  };
+
+  function renderCountryCards(code) {
+    const movies = countryData[code] || [];
+    const container = document.getElementById('countryCards');
+    container.innerHTML = movies.map(m => `
+      <div class="movie-card">
+        <div class="card-poster" style="background:${m.bg}">
+          <div class="card-country-badge">${m.country}</div>
+          ${m.isNew ? '<div class="card-new-badge">NEW</div>' : ''}
+          <div class="card-play"><svg width="12" height="12" viewBox="0 0 24 24" fill="#0A0A0A"><polygon points="5 3 19 12 5 21 5 3"/></svg></div>
+        </div>
+        <div class="card-title">${m.title}</div>
+        <div class="card-meta"><span class="card-rating">★ ${m.rating}</span><span>· ${m.genre}</span></div>
+      </div>
+    `).join('');
+  }
+
+  function selectTab(el, code) {
+    document.querySelectorAll('#countryTabs .tab').forEach(t => t.classList.remove('active'));
+    el.classList.add('active');
+    renderCountryCards(code);
+  }
+
+  renderCountryCards('ng');
+
+  // ─── BOTTOM NAV ACTIVE STATE ───
+  document.querySelectorAll('.nav-item').forEach(item => {
+    item.addEventListener('click', function(e) {
+      if (this.tagName === 'A') {
+        document.querySelectorAll('.nav-item').forEach(n => n.classList.remove('active'));
+        this.classList.add('active');
+      }
+    });
+  });
+</script>
+</body>
+</html>
